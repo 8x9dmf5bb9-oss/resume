@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Резюме — Искандер</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Unbounded:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0e;
+    --surface: #161616;
+    --border: #2a2a2a;
+    --accent: #c8f135;
+    --accent2: #ff6b35;
+    --text: #e8e8e8;
+    --muted: #888;
+    --tag-bg: #1e2a0f;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  .page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 48px 32px;
+  }
+
+  /* HEADER */
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 24px;
+    margin-bottom: 40px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+    animation: fadeIn 0.6s ease both;
+  }
+
+  .name {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    color: #fff;
+  }
+
+  .name span {
+    color: var(--accent);
+  }
+
+  .title-badge {
+    display: inline-block;
+    margin-top: 10px;
+    background: var(--accent);
+    color: #0e0e0e;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 5px 12px;
+    text-transform: uppercase;
+  }
+
+  .contacts {
+    text-align: right;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+  }
+
+  .contacts a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .contacts a:hover {
+    text-decoration: underline;
+  }
+
+  /* SECTIONS */
+  .section {
+    margin-bottom: 36px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.2s; }
+  .section:nth-child(4) { animation-delay: 0.3s; }
+  .section:nth-child(5) { animation-delay: 0.4s; }
+  .section:nth-child(6) { animation-delay: 0.5s; }
+
+  .section-label {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ABOUT */
+  .about-text {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.9;
+    max-width: 620px;
+  }
+
+  .about-text strong {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .skill-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 14px 16px;
+  }
+
+  .skill-group-title {
+    font-size: 10px;
+    color: var(--accent2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .skill-list {
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  /* PROJECTS */
+  .project-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    align-items: start;
+    transition: border-color 0.2s;
+  }
+
+  .project-item:hover {
+    border-color: var(--accent);
+    border-left-color: var(--accent2);
+  }
+
+  .project-name {
+    font-weight: 600;
+    color: #fff;
+    font-size: 13px;
+    margin-bottom: 3px;
+  }
+
+  .project-desc {
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .project-tag {
+    font-size: 10px;
+    background: var(--tag-bg);
+    color: var(--accent);
+    padding: 2px 8px;
+    white-space: nowrap;
+    border: 1px solid #3a4a1f;
+  }
+
+  /* EDUCATION / CERTS */
+  .edu-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    align-items: start;
+    margin-bottom: 14px;
+  }
+
+  .edu-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .edu-main {
+    font-size: 13px;
+    color: #fff;
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  .edu-sub {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* WHY ME */
+  .why-list {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+
+  .why-list li {
+    padding-left: 20px;
+    position: relative;
+    color: var(--text);
+    font-size: 12.5px;
+  }
+
+  .why-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* BOTTOM STATUS */
+  .status-bar {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  .status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin-right: 7px;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media print {
+    body { background: #fff; color: #111; }
+    .page { padding: 20px; }
+    :root {
+      --bg: #fff; --surface: #f5f5f5; --border: #ddd;
+      --text: #111; --muted: #666; --accent: #4a7c00;
+      --accent2: #b84000; --tag-bg: #eef5e0;
+    }
+    .name { color: #000; }
+    @keyframes fadeIn, fadeUp { from {} to {} }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <div class="name">Искандер<br><span>Хисамов</span></div>
+      <div class="title-badge">Vibe Coder · Junior AI Automation</div>
+    </div>
+    <div class="contacts">
+      17 лет · Россия<br>
+      <a href="https://github.com/8x9dmf5bb9-oss">github.com/8x9dmf5bb9-oss</a><br>
+      Готов к удалёнке
+    </div>
+  </div>
+
+  <!-- О СЕБЕ -->
+  <div class="section">
+    <div class="section-label">О себе</div>
+    <p class="about-text">
+      Студент 2-го курса БГПУ (направление <strong>ИСИП</strong>). Умею быстро разбираться в новых задачах, не жду готовых решений — гуглю, тестирую, показываю результат. Активно использую <strong>AI-инструменты</strong> (ChatGPT, Grok, Perplexity, Claude, Cursor, Copilot, Antigravity, ) как рабочий инструмент, а не игрушку. Есть опыт верстки лендингов и учебных проектов. Хочу расти в направлении автоматизации и практических инструментов для бизнеса.
+    </p>
+  </div>
+
+  <!-- НАВЫКИ -->
+  <div class="section">
+    <div class="section-label">Навыки</div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">Разработка</div>
+        <div class="skill-list">
+          HTML / CSS — уверенно<br>
+          JavaScript — базово<br>
+          C# — базово (сертификат)<br>
+          Git / GitHub — активно использую
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">AI & инструменты</div>
+        <div class="skill-list">
+          ChatGPT / Grok / Perplexity / Claude / Cursor / Copilot / Antigravity — активно<br>
+          Промпт-инжиниринг<br>
+          Проверка и доработка AI-кода<br>
+          Быстрое прототипирование
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Изучаю / готов освоить</div>
+        <div class="skill-list">
+          Python / API / webhooks<br>
+          Google Sheets / Apps Script<br>
+          Telegram-боты<br>
+          Make / n8n / автоматизации
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Soft skills</div>
+        <div class="skill-list">
+          Разбираюсь в документации<br>
+          Пишу понятные заметки<br>
+          Не пропадаю, даю промежуточный результат<br>
+          Быстро обучаюсь
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ПРОЕКТЫ -->
+  <div class="section">
+    <div class="section-label">Проекты на GitHub</div>
+
+    <div class="project-item">
+      <div>
+        <div class="project-name">media-project</div>
+        <div class="project-desc">Медиа-проект на HTML/CSS — вёрстка, структура, работа с контентом</div>
+      </div>
+      <div class="project-tag">HTML</div>
+    </div>
+
+    <div class="project-item">
+      <div>
+        <div class="project-name">lending-bingo-bongo</div>
+        <div class="project-desc">Лендинг — адаптивная вёрстка, UI-компоненты</div>
+      </div>
+      <div class="project-tag">HTML</div>
+    </div>
+
+    <div class="project-item">
+      <div>
+        <div class="project-name">kurs / test-site</div>
+        <div class="project-desc">Учебные и тестовые проекты — практика вёрстки и JS</div>
+      </div>
+      <div class="project-tag">HTML</div>
+    </div>
+
+    <div class="project-item">
+      <div>
+        <div class="project-name">+ 4–5 лендингов</div>
+        <div class="project-desc">Дополнительные вёрстки — отработка адаптивности, структуры страниц</div>
+      </div>
+      <div class="project-tag">HTML / CSS</div>
+    </div>
+  </div>
+
+  <!-- ОБРАЗОВАНИЕ -->
+  <div class="section">
+    <div class="section-label">Образование и сертификаты</div>
+
+    <div class="edu-item">
+      <div class="edu-dot"></div>
+      <div>
+        <div class="edu-main">БГПУ — направление ИСИП</div>
+        <div class="edu-sub">2 курс · Информационные системы и программирование</div>
+      </div>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-dot"></div>
+      <div>
+        <div class="edu-main">Сертификат C# — «Код будущего»</div>
+        <div class="edu-sub">Федеральная программа обучения программированию</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ПОЧЕМУ Я -->
+  <div class="section">
+    <div class="section-label">Почему я подхожу</div>
+    <ul class="why-list">
+      <li>Не боюсь незнакомых задач — разберусь и покажу результат</li>
+      <li>Умею работать с AI как с инструментом: не просто копирую код, а проверяю и дорабатываю</li>
+      <li>Готов к живым бизнес-задачам </li>
+      <li>Стартую быстро, учусь на ходу, пишу понятно о том, что сделал и что нужна помощь</li>
+      <li>Есть база Git, HTML/JS/C# + активно добираю Python и автоматизации</li>
+    </ul>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="status-bar">
+    <div><span class="status-dot"></span>Открыт к стажировке · Удалёнка</div>
+    <div>github.com/8x9dmf5bb9-oss</div>
+  </div>
+
+</div>
+</body>
+</html>
